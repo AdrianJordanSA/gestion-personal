@@ -1,0 +1,35 @@
+# Reglas de Estilo y Arquitectura - Sistema de Recursos Humanos
+
+## Versión de Java
+- **Java 17** es la versión requerida para este proyecto
+
+## Arquitectura por Capas
+El proyecto sigue una arquitectura por capas con la siguiente estructura:
+
+- **controller**: Maneja las solicitudes HTTP y expone los endpoints REST
+- **service**: Contiene la lógica de negocio y reglas del dominio
+- **repository**: Acceso a datos y operaciones CRUD con la base de datos
+- **model**: Entidades JPA que representan las tablas de la base de datos
+- **dto**: Data Transfer Objects para transferir datos entre capas
+- **exception**: Manejo personalizado de excepciones y errores
+
+## Inyección de Dependencias
+- Usar **inyección de dependencias por constructor** exclusivamente
+- Utilizar la anotación **@RequiredArgsConstructor** de Lombok para generar el constructor automáticamente
+- No usar @Autowired en campos o setters
+
+## Respuestas HTTP
+- Todas las respuestas de los controllers deben usar **ResponseEntity<?>**
+- Estandarizar los códigos de respuesta HTTP (200, 201, 204, 400, 404, 500, etc.)
+- Incluir mensajes descriptivos en el cuerpo de la respuesta cuando sea apropiado
+
+## Convenciones de Código
+- Seguir las convenciones de código de Java estándar
+- Usar nombres descriptivos en inglés para clases, métodos y variables
+- Documentar clases y métodos públicos con Javadoc
+- Mantener el principio de responsabilidad única (SRP)
+
+## Validaciones
+- Usar las anotaciones de validación de Jakarta/Bean Validation (@NotNull, @NotBlank, @Size, etc.)
+- Implementar validaciones a nivel de DTO para las solicitudes de entrada
+- Manejar las excepciones de validación apropiadamente en la capa de exception
