@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
@@ -15,7 +16,7 @@ public class DepartamentoService {
     private final DepartamentoRepository departamentoRepository;
 
     public Departamento guardar(Departamento departamento) {
-        return departamentoRepository.save(departamento);
+        return Objects.requireNonNull(departamentoRepository.save(departamento));
     }
 
     public List<Departamento> listarTodos() {
@@ -23,12 +24,12 @@ public class DepartamentoService {
     }
 
     public Departamento buscarPorId(Long id) {
-        return departamentoRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Departamento no encontrado con ID: " + id));
+        return Objects.requireNonNull(departamentoRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Departamento no encontrado con ID: " + id)));
     }
 
     public void eliminar(Long id) {
-        Departamento departamento = buscarPorId(id);
+        Departamento departamento = Objects.requireNonNull(buscarPorId(id));
         departamentoRepository.delete(departamento);
     }
 }

@@ -1,0 +1,12 @@
+### Obtener todos los departamentos
+GET http://localhost:8080/api/departamentos
+
+###
+### Crear un nuevo departamento
+POST http://localhost:8080/api/departamentos
+Content-Type: application/json
+
+{
+  "nombre": "Sistemas",
+  "ubicacion": "Zotano"
+}

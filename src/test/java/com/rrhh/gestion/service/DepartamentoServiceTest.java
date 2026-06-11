@@ -9,6 +9,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -37,7 +39,7 @@ class DepartamentoServiceTest {
 
         when(departamentoRepository.save(any(Departamento.class))).thenReturn(savedDepartamento);
 
-        Departamento result = departamentoService.guardar(departamento);
+        Departamento result = Objects.requireNonNull(departamentoService.guardar(departamento));
 
         assertNotNull(result);
         assertEquals(1L, result.getId());
@@ -55,7 +57,7 @@ class DepartamentoServiceTest {
 
         when(departamentoRepository.findById(1L)).thenReturn(Optional.of(departamento));
 
-        Departamento result = departamentoService.buscarPorId(1L);
+        Departamento result = Objects.requireNonNull(departamentoService.buscarPorId(1L));
 
         assertNotNull(result);
         assertEquals(1L, result.getId());

@@ -11,6 +11,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -54,7 +56,7 @@ class EmpleadoServiceTest {
         when(departamentoRepository.findById(1L)).thenReturn(Optional.of(departamento));
         when(empleadoRepository.save(any(Empleado.class))).thenReturn(savedEmpleado);
 
-        Empleado result = empleadoService.guardar(empleado);
+        Empleado result = Objects.requireNonNull(empleadoService.guardar(empleado));
 
         assertNotNull(result);
         assertEquals(1L, result.getId());
@@ -87,7 +89,7 @@ class EmpleadoServiceTest {
 
         assertEquals("Email ya registrado: juan.perez@example.com", exception.getMessage());
         verify(empleadoRepository, times(1)).findByEmail("juan.perez@example.com");
-        verify(empleadoRepository, never()).save(any(Empleado.class));
+        verify(empleadoRepository, never()).save(Objects.requireNonNull(any(Empleado.class)));
     }
 
     @Test
@@ -113,6 +115,6 @@ class EmpleadoServiceTest {
         assertEquals("Departamento no encontrado con ID: 999", exception.getMessage());
         verify(empleadoRepository, times(1)).findByEmail("carlos.lopez@example.com");
         verify(departamentoRepository, times(1)).findById(999L);
-        verify(empleadoRepository, never()).save(any(Empleado.class));
+        verify(empleadoRepository, never()).save(Objects.requireNonNull(any(Empleado.class)));
     }
 }

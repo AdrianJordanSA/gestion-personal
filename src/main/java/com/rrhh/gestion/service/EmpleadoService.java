@@ -9,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
@@ -30,8 +31,8 @@ public class EmpleadoService {
 
         // Verify if department exists
         if (empleado.getDepartamento() != null && empleado.getDepartamento().getId() != null) {
-            Departamento departamento = departamentoRepository.findById(empleado.getDepartamento().getId())
-                    .orElseThrow(() -> new ResourceNotFoundException("Departamento no encontrado con ID: " + empleado.getDepartamento().getId()));
+            Departamento departamento = Objects.requireNonNull(departamentoRepository.findById(empleado.getDepartamento().getId())
+                    .orElseThrow(() -> new ResourceNotFoundException("Departamento no encontrado con ID: " + empleado.getDepartamento().getId())));
             empleado.setDepartamento(departamento);
         }
 
@@ -43,12 +44,12 @@ public class EmpleadoService {
     }
 
     public Empleado buscarPorId(Long id) {
-        return empleadoRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Empleado no encontrado con ID: " + id));
+        return Objects.requireNonNull(empleadoRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Empleado no encontrado con ID: " + id)));
     }
 
     public void eliminar(Long id) {
-        Empleado empleado = buscarPorId(id);
+        Empleado empleado = Objects.requireNonNull(buscarPorId(id));
         empleadoRepository.delete(empleado);
     }
 }
